@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro'
+import EngineeringProjects from '../components/EngineeringProjects.astro'
+import { softwareProjects } from '../data/content.js'
+---
+<Page path="/projects">
+  <h1 class="page-title">Projects</h1>
+  <section class="section">
+    <h2>Vehicle systems</h2>
+    <EngineeringProjects detailed />
+  </section>
+  <section class="section">
+    <h2>Software projects</h2>
+    {softwareProjects.map(project => (
+      <article class="record">
+        <div><h3>{project.title}</h3><p class="meta">{project.event}</p></div>
+        <div>
+          <p>{project.description}</p>
+          <div class="inline-links">
+            {project.links.map(([label, url]) => <a href={url} aria-label={`${project.title} — ${label}`}>{label} <span aria-hidden="true">↗</span></a>)}
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+</Page>

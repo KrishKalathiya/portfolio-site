@@ -1,0 +1,17 @@
+---
+import { engineeringProjects } from '../data/content.js'
+const { detailed = false } = Astro.props
+---
+{engineeringProjects.map(project => (
+  <article class="record project" id={detailed ? project.id : undefined} tabindex={detailed ? '-1' : undefined}>
+    <div class="project-credit">
+      <p>{project.organization}</p>
+      <p class="meta">{project.dates}</p>
+    </div>
+    <div>
+      <h3>{detailed ? project.title : <a href={`/projects#${project.id}`}>{project.title} <span aria-hidden="true">→</span></a>}</h3>
+      <p>{detailed ? project.details : project.summary}</p>
+      {detailed && <p class="methods">{project.methods}</p>}
+    </div>
+  </article>
+))}

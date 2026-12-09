@@ -1,16 +1,9 @@
-# React + Vite
+# Krish Kalathiya’s portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Run `npm ci` and `npm run dev` to work locally. Run `npm run lint` and `npm test` to build the site and verify its static HTML, metadata, and sitemap. Run `npm run preview` to serve the production build.
 
-Currently, two official plugins are available:
+Astro writes a complete HTML document for each page to `dist/`, along with `robots.txt`, `sitemap.xml`, and a 404 page. Serve the static files with clean URLs so that `/work` resolves to `work.html`. The Vercel configuration enables this.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The canonical domain defaults to the repository’s Vercel production address. To use a custom domain, set `PORTFOLIO_SITE_URL` to its HTTPS origin before building. The canonical links, profile data, and sitemap will all use it.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Edit role and project descriptions in `src/data/content.js` and the page titles and search descriptions in `src/data/pages.js`.

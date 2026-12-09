@@ -1,0 +1,9 @@
+---
+import Page from '../layouts/Page.astro'
+import Roles from '../components/Roles.astro'
+import { experience } from '../data/content.js'
+---
+<Page path="/work">
+  <h1 class="page-title">Experience</h1>
+  <Roles entries={experience} />
+</Page>

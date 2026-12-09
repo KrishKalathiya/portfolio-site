@@ -1,0 +1,17 @@
+---
+const { entries } = Astro.props
+---
+{entries.map(({ id, organization, location, roles }) => (
+  <section class="record" id={id} tabindex={id ? '-1' : undefined}>
+    <div><h2>{organization}</h2><p class="meta">{location}</p></div>
+    <div class="roles">
+      {roles.map(role => (
+        <article>
+          <p class="meta">{role.dates}</p>
+          <h3>{role.title}</h3>
+          {role.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+        </article>
+      ))}
+    </div>
+  </section>
+))}

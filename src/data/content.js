@@ -1,4 +1,4 @@
-import quartzScreen from '../assets/quartz.png'
+import quartzScreen from '../assets/quartz.png?url'
 
 export const contact = {
   email: 'krishkalathiya05@gmail.com',
@@ -55,6 +55,7 @@ export const softwareProjects = [
 
 export const experience = [
   {
+    id: 'bearcats',
     organization: 'Bearcats Electric Racing',
     location: 'Cincinnati, Ohio',
     roles: [{
@@ -67,6 +68,7 @@ export const experience = [
     }],
   },
   {
+    id: 'bendix',
     organization: 'Bendix Commercial Vehicle Systems',
     location: 'Avon, Ohio',
     roles: [
