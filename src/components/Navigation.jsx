@@ -1,166 +1,39 @@
-import { Link } from 'react-router-dom';
-import { useState, useEffect } from 'react';
-import { useTheme } from '../context/ThemeContext';
-import resumePdf from '../assets/Kalathiya_Krish_Resume_Fall2025.pdf';
-import logo from '../assets/K_letter_logo.png';
+import { useState } from 'react'
+import { NavLink } from 'react-router-dom'
+import { contact } from '../data/content'
 
-function Navigation() {
-  const [scrollDirection, setScrollDirection] = useState('none');
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const [scrolledToTop, setScrolledToTop] = useState(true);
-  const [menuOpen, setMenuOpen] = useState(false);
+export default function Navigation() {
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
 
-  const { theme, toggleTheme } = useTheme();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      
-      if (currentScrollY < 10) {
-        setScrolledToTop(true);
-      } else {
-        setScrolledToTop(false);
-      }
-
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setScrollDirection('down');
-      } else {
-        setScrollDirection('up');
-      }
-
-      setLastScrollY(currentScrollY);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
-
-  const toggleMenu = () => {
-    setMenuOpen(!menuOpen);
-    if (!menuOpen) {
-      document.body.classList.add('blur');
-    } else {
-      document.body.classList.remove('blur');
+  function toggleTheme() {
+    const theme = dark ? 'light' : 'dark'
+    document.documentElement.dataset.theme = theme
+    setDark(!dark)
+    try {
+      localStorage.setItem('theme', theme)
+    } catch {
+      // The active theme still works when browser storage is unavailable.
     }
-  };
-
-  const closeMenu = () => {
-    setMenuOpen(false);
-    document.body.classList.remove('blur');
-  };
-
-  useEffect(() => {
-    const handleEscape = (e) => {
-      if (e.key === 'Escape' && menuOpen) {
-        closeMenu();
-      }
-    };
-
-    document.addEventListener('keydown', handleEscape);
-    return () => document.removeEventListener('keydown', handleEscape);
-  }, [menuOpen]);
-
-  const headerClass = `${scrolledToTop ? '' : 'scrolled'} ${scrollDirection === 'down' ? 'hidden' : ''}`;
+  }
 
   return (
-    <>
-      <a className="skip-to-content" href="#content">Skip to content</a>
-      
-      <header id="header" className={headerClass}>
-        <nav>
-          <div className="logo">
-            <Link to="/" aria-label="home">
-              <img src={logo} alt="K Logo" width="69" height="69" />
-            </Link>
-          </div>
-          <div className="nav-links">
-            <ol>
-              <li><Link to="/">Home</Link></li>
-              <li><Link to="/projects">Projects</Link></li>
-              <li><Link to="/work">Work</Link></li>
-              <li><Link to="/professional-development">Development</Link></li>
-              <li><Link to="/#contact">Contact</Link></li>
-            </ol>
-            <button 
-              onClick={toggleTheme} 
-              className="theme-toggle" 
-              aria-label="Toggle theme"
-            >
-              {theme === 'dark' ? (
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="5"></circle>
-                  <line x1="12" y1="1" x2="12" y2="3"></line>
-                  <line x1="12" y1="21" x2="12" y2="23"></line>
-                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                  <line x1="1" y1="12" x2="3" y2="12"></line>
-                  <line x1="21" y1="12" x2="23" y2="12"></line>
-                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                </svg>
-              ) : (
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-              )}
-            </button>
-            <div className="resume-button-container">
-              <a href={resumePdf} className="resume-button" download="Kalathiya_Krish_Resume_Fall2025.pdf">Résumé</a>
-            </div>
-          </div>
-          <div className={`menu-button ${menuOpen ? 'open' : ''}`} id="menuButton" onClick={toggleMenu}>
-            <div className="hamburger">
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-          </div>
+    <header className="masthead">
+      <a className="skip-link" href="#content">Skip to content</a>
+      <div className="wrap masthead-inner">
+        <NavLink className="home-link" to="/" end>Home</NavLink>
+        <nav aria-label="Main navigation">
+          <NavLink to="/work">Experience</NavLink>
+          <NavLink to="/projects">Projects</NavLink>
+          <NavLink to="/professional-development">Leadership</NavLink>
+          <a href="#contact">Contact</a>
         </nav>
-      </header>
-
-      <aside className={`mobile-menu ${menuOpen ? 'open' : ''}`} id="mobileMenu">
-        <nav>
-          <ol>
-            <li><Link to="/#about" onClick={closeMenu}>About</Link></li>
-            <li><Link to="/projects" onClick={closeMenu}>Projects</Link></li>
-            <li><Link to="/work" onClick={closeMenu}>Work</Link></li>
-            <li><Link to="/professional-development" onClick={closeMenu}>Development</Link></li>
-            <li><Link to="/#contact" onClick={closeMenu}>Contact</Link></li>
-          </ol>
-          <a href={resumePdf} className="resume-button" download="Kalathiya_Krish_Resume_Fall2025.pdf">Résumé</a>
-          <button 
-            onClick={toggleTheme} 
-            className="theme-toggle mobile" 
-            aria-label="Toggle theme"
-          >
-            {theme === 'dark' ? (
-              <>
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '10px' }}>
-                  <circle cx="12" cy="12" r="5"></circle>
-                  <line x1="12" y1="1" x2="12" y2="3"></line>
-                  <line x1="12" y1="21" x2="12" y2="23"></line>
-                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                  <line x1="1" y1="12" x2="3" y2="12"></line>
-                  <line x1="21" y1="12" x2="23" y2="12"></line>
-                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                </svg>
-                Switch to Light Mode
-              </>
-            ) : (
-              <>
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '10px' }}>
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-                Switch to Dark Mode
-              </>
-            )}
+        <div className="header-actions">
+          <button className="theme-button" type="button" aria-label="Dark theme" title="Dark theme" aria-pressed={dark} onClick={toggleTheme}>
+            <span aria-hidden="true">◐</span>
           </button>
-        </nav>
-      </aside>
-    </>
-  );
+          <a className="resume-link" href={contact.resume} download>Résumé <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </header>
+  )
 }
-
-export default Navigation;

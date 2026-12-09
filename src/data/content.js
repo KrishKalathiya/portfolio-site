@@ -1,175 +1,178 @@
+import quartzScreen from '../assets/quartz.png'
 
-export const heroData = {
-  name: "Krish Kalathiya",
-  subtitle: "",
-  description: `I'm a CS student at the University of Cincinnati specializing in automotive software development.
-                \nCurrently, I'm interested in Autonomous Driving, ADAS and Hardware-in-the-Loop testing.`,
-  ctaText: "Check out my work!",
-};
+export const contact = {
+  email: 'krishkalathiya05@gmail.com',
+  github: 'https://github.com/KrishKalathiya',
+  linkedin: 'https://www.linkedin.com/in/krish-kalathiya/',
+  resume: '/Resume - Krish Kalathiya.pdf',
+}
 
-export const aboutData = {
-  bio: [
-    "Hello! I'm Krish, a Computer Science student at the University of Cincinnati (Class of 2027) with a 3.98 GPA.",
-    "My journey in tech has led me to work on diverse projects, from automotive software testing with Vector CAN tools to full-stack web development. I'm passionate about building efficient, user-friendly applications.",
-    "I have experience working in international teams and facilitating learning for other engineering students as a Peer Teaching Assistant."
-  ],
-  skills: [
-    "Python",
-    "C/C++",
-    "Data Mining & Analysis",
-    "Vector CAN Tools",
-    "JIRA"
-  ],
-  image: "src/assets/cropped.jpg"
-};
+export const engineeringProjects = [
+  {
+    id: 'powertrain',
+    title: 'Electric powertrain controls',
+    organization: 'Bearcats Electric Racing',
+    dates: 'Aug 2026 – present',
+    summary: 'I develop the logic that checks torque requests and handles faults, and define how the powertrain communicates over CAN.',
+    details: 'I develop the Simulink state machine that checks torque requests before they reach the inverter. I also maintain the CAN database that defines how the powertrain and other vehicle systems exchange signals.',
+    methods: 'MATLAB/Simulink · CAN · Kvaser Database Editor',
+  },
+  {
+    id: 'hil',
+    title: 'Hardware-in-the-loop test automation',
+    organization: 'Bendix Commercial Vehicle Systems',
+    dates: 'Jan – May 2026',
+    summary: 'I automated CANoe configuration for the braking test bench, saving eight hours of setup for each software revision.',
+    details: 'Each software revision needed a fresh CANoe configuration. Moving the setup into YAML saved eight hours per revision. A separate Python tool aligned logs from different sources and plotted signals on a common timeline, saving four hours of preparation per session.',
+    methods: 'Python · Vector CANoe · YAML · Plotly',
+  },
+]
 
-export const experienceData = [
-    {
-    company: "Bendix Commercial Vehicle Systems",
-    url: "https://www.bendix.com/",
+export const softwareProjects = [
+  {
+    title: 'Gravitas',
+    event: 'NASA Space Apps Challenge, 2025',
+    description: 'Our team built a search tool that connects related NASA space biology papers in a knowledge graph. Gravitas won Cincinnati’s Most Inspirational Project award and earned a global nomination.',
+    links: [
+      ['University of Cincinnati coverage', 'https://www.uc.edu/news/articles/2025/11/cincinnati-teams-blast-off-to-global-stage-in-nasa-hackathon.html'],
+      ['GitHub', 'https://github.com/kee5625/gravitas.'],
+      ['Live project', 'https://gravitas-4hgt.vercel.app'],
+    ],
+  },
+  {
+    title: 'Quartz',
+    event: 'MakeUC, 2025',
+    description: 'A Chrome extension that flags sensitive information in a prompt before it goes to a language model. Our team built the extension and its Cloudflare Workers backend, and won Best Security Hack at MakeUC.',
+    links: [['Devpost', 'https://devpost.com/software/quartz-64fbd3'], ['GitHub', 'https://github.com/kee5625/Quartz'], ['Screenshot', quartzScreen]],
+  },
+  {
+    title: 'Eureka!',
+    event: 'NexHacks, 2026',
+    description: 'A voice-based planning tool for hackathon teams. It asks about constraints and turns a project idea into a graph of tasks and dependencies.',
+    links: [['Devpost', 'https://devpost.com/software/eur3ka'], ['GitHub', 'https://github.com/SamarthEdlabadkar/Eureka']],
+  },
+]
+
+export const experience = [
+  {
+    organization: 'Bearcats Electric Racing',
+    location: 'Cincinnati, Ohio',
+    roles: [{
+      title: 'Vehicle Algorithm Programming Engineer',
+      dates: 'Aug 2026 – present',
+      paragraphs: [
+        'I develop the control software that connects the driver’s torque request to the motor and inverter in our electric Formula SAE car. I use MATLAB and Simulink to model when the controller can request torque, how it should respond to an implausible request, and when it can recover from a fault. I test those state transitions in software-in-the-loop and hardware-in-the-loop simulations.',
+        'I also design the car’s low-voltage CAN network. In Kvaser Database Editor, I maintain the shared definitions that each subsystem uses to send and interpret signals. Part of that work is deciding which messages take priority and how much traffic each node can put on the bus.',
+      ],
+    }],
+  },
+  {
+    organization: 'Bendix Commercial Vehicle Systems',
+    location: 'Avon, Ohio',
     roles: [
       {
-        id: "bendix-spring",
-        title: "Hardware-in-the-Loop Co-op",
-        range: "Jan 2026 - May 2026",
-        duties: [
-          "Still working on a lot of fun stuff!"
-        ]
+        title: 'Hardware-in-the-Loop Testing Co-op',
+        dates: 'Jan – May 2026',
+        paragraphs: [
+          'Each braking software revision required engineers to set up the hardware-in-the-loop bench again. I moved the Vector CANoe configuration into YAML files so the team could reuse the setup, saving eight hours per revision. I also drew the electrical and pneumatic schematics for the bench, tracing the connections between the brake components, pressure sensors, solenoids, and CANopen relays.',
+          'After a test, engineers had to align CAN logs recorded in different formats before they could compare signals. I built a Python tool that read the logs with python-can, synchronized their timestamps, and plotted the signals together in Plotly. That saved four hours of manual preparation per analysis session.',
+        ],
       },
       {
-        id: "bendix-summer",
-        title: "ADAS Testing and Verification Co-op",
-        range: "May 2025 - Aug 2025",
-        duties: [
-          "Implemented CARLA for Functional Integration Testing, saving over $90,000 across 7 HIL systems globally.",
-          "Performed data analysis to ensure system safety and alignment with customer specifications.",
-          "Developed an enhanced understanding of development and testing of Adaptive Cruise Control systems"
-        ]
+        title: 'ADAS Testing and Verification Co-op',
+        dates: 'May – Aug 2025',
+        paragraphs: [
+          'I connected the open-source CARLA driving simulator to Vector CANoe and vTestStudio so the advanced driver assistance team could run repeatable driving scenarios on its test benches. We could interrupt sensor input, check how the camera and radar controllers recovered, and repeat the same test after a software change. The integration saved $90,000 across seven hardware-in-the-loop systems.',
+          'I also investigated failures reported by manufacturing teams and from vehicles in the field. I compared vehicle logs with diagnostic trouble codes to narrow down whether a fault originated in hardware or embedded software. With CANape and Python, I searched fleet recordings for unusual perception or braking behavior and ran regression checks before software releases.',
+        ],
       },
       {
-        id: "bendix-fall",
-        title: "Computer Science Co-op",
-        range: "Aug 2024 - Dec 2024",
-        duties: [
-          "Collaborated with teams in Mexico, India, and Germany to support ADAS teams.",
-          "Built a file-matching utility reducing a 15-minute manual process to 15 seconds (60x efficiency increase).",
-          "Upgraded testing mileage tracking from Excel to a robust UI-based solution, eliminating user errors.",
-          "Developed data mining scripts to directly assist in time sensitive and end-user safety critical product development."
-        ]
-      }
-    ]
+        title: 'Computer Science Co-op',
+        dates: 'Aug – Dec 2024',
+        paragraphs: [
+          'In my first rotation, I worked with driver assistance teams in the US, Mexico, India, and Germany on the tools they used to analyze test data. One recurring job took an engineer about 15 minutes per file. I wrote a file-matching utility that reduced it to two clicks and about 15 seconds.',
+          'The field testing team also tracked vehicle mileage in Excel, where manual updates made errors easy to miss. I replaced that workflow with a desktop application that gave the team a consistent way to enter and track test mileage.',
+        ],
+      },
+    ],
   },
   {
-    company: "University of Cincinnati - DECE",
-    url: "https://www.uc.edu/",
-    roles: [
-      
-      {
-        id: "uc-ta-2",
-        title: "Engineering Design Thinking Peer TA",
-        range: "Aug 2025 - Present",
-        duties: [
-          "Facilitating the growth and learning of 72 first-year engineering students.",
-          "Conducting 1-on-1 personalized tutoring sessions for complex engineering topics.",
-          "Translating instructor feedback to provide accessible support in a low-stress environment."
-        ]
-      },
-      {
-        id: "uc-ta-1",
-        title: "Engineering Design Thinking Peer TA",
-        range: "Jan 2025 - Apr 2025",
-        duties: [
-          "Guided over 60 students through Design Process, Ethics, CAD, and Python.",
-          "Facilitated project demonstrations for over 1500 students.",
-          "Ensured smooth operation of 3 courses as part of an 80-person TA team."
-        ]
-      }
-    ]
-  },
-  {
-    company: "University of Cincinnati - IT",
-    url: "https://www.uc.edu/",
+    organization: 'University of Cincinnati',
+    location: 'Cincinnati, Ohio',
     roles: [
       {
-        id: "uc-it-1",
-        title: "Engineering Design Thinking Peer TA",
-        range: "Aug 2025 - Dec 2025",
-        duties: [
-          "Assembled Windows 11 PCs for the Department of Environmental and Chemical Engineering.",
-          "Ensured a smooth transition to new hardware for over 60 faculty and staff members.",
-        ]
+        title: 'Engineering Design Thinking Teaching Assistant',
+        dates: 'Since Jan 2025',
+        paragraphs: [
+          'I started as a peer teaching assistant in Engineering Design Thinking and now serve as a lead TA. Across five semesters, I’ve mentored roughly 400 first-year engineering students in the design process, engineering ethics, spatial visualization, CAD, and Python. In one-on-one tutoring, I help students turn instructor feedback into a specific next step on a design or programming assignment.',
+          'The course also involves coordinating work across sections. As part of an 80-person teaching assistant team supporting three courses, I helped run project demonstrations for more than 1,500 students.',
+        ],
       },
-    ]
+      {
+        title: 'Department IT support',
+        dates: 'Aug – Dec 2025',
+        paragraphs: [
+          'I assembled Windows 11 workstations for the Department of Environmental and Chemical Engineering. Once the machines were ready, I helped faculty and staff move from their existing PCs to the new hardware. The rollout covered more than 60 people in the department.',
+        ],
+      },
+    ],
   },
+]
 
-];
-
-export const developmentData = [
+export const leadership = [
   {
-    title: "Mantei/Mae Scholar",
-    meta: "University of Cincinnati • April 2026",
-    description: `Awarded for commitment to academic excellence and continued growth.
-                  \n One of 170 students selected over 14+ years for this prestigious scholarship.`
+    organization: 'Association for Computing Machinery at UC',
+    location: 'Student chapter',
+    roles: [
+      {
+        title: 'President',
+        dates: 'Since Apr 2026',
+        paragraphs: [
+          'I lead the eight-person executive board for UC’s ACM chapter, a computing community of more than 200 members. I recruit guest speakers and sponsors, and work with student presenters on the technical workshops they teach their peers.',
+          'We also plan events with other student groups. Our fall 2026 calendar included a résumé review with ACM-W and UC co-op advisors, and a session with IEEE for students preparing for their first hackathon.',
+        ],
+      },
+      {
+        title: 'Secretary',
+        dates: 'Nov 2025 – Apr 2026',
+        paragraphs: [
+          'I revised the schedules and planning documents our officers used to run events, including how we documented the steps required of a registered student organization at UC. I also organized talks with alumni about their academic choices and computing careers, giving current members a chance to ask how those decisions played out after graduation.',
+        ],
+      },
+      {
+        title: 'Membership Chair',
+        dates: 'May – Nov 2025',
+        paragraphs: [
+          'My focus was helping newer students find their way into UC’s computing community. I helped run speaker nights where members could meet industry professionals and workshops where they could learn alongside other students. I also introduced members to campus career resources as they began exploring opportunities beyond the classroom.',
+        ],
+      },
+    ],
   },
   {
-    title: "Secretary - Executive Board",
-    meta: "Association for Computing Machinery @UC • Nov 2025 - Present",
-    description: `Organized engaging events for 400+ attendees, including workshops and speaker nights with industry leaders.
-    \nDeveloped robust and verifiable administrative processes to ensure smooth operations for the organisation.`
+    organization: 'RevolutionUC',
+    location: 'University of Cincinnati hackathon',
+    roles: [
+      {
+        title: 'Director, RevolutionUC 2027',
+        dates: 'Since Apr 2026',
+        paragraphs: [
+          'I lead the 40-person student team planning RevolutionUC 2027, UC’s 24-hour in-person hackathon, and manage its $25,000 budget. I oversee sponsor outreach and work with the organizers on what we can support on site. For this edition, we’re building relationships with more corporate partners and planning for more than 270 students to attend.',
+        ],
+      },
+      {
+        title: 'Logistics Organizer',
+        dates: 'Sep 2025 – Mar 2026',
+        paragraphs: [
+          'For the 2026 edition, I moved from web development to the team running the hackathon in person at UC’s 1819 Innovation Hub. I helped with event logistics across the 24-hour build period, from getting teams underway on Saturday to the Sunday morning submission deadline and project presentations.',
+        ],
+      },
+      {
+        title: 'Organizer and Web Developer',
+        dates: 'Sep 2023 – Mar 2025',
+        paragraphs: [
+          'I joined RevolutionUC on a web team of more than ten developers. We migrated the event website to Astro so it would load faster for students looking up hackathon details. Alongside the website work, I helped the organizing team put on the in-person hackathon for more than 270 students.',
+        ],
+      },
+    ],
   },
-  {
-    title: "Membership Chair",
-    meta: "Association for Computing Machinery @UC • May 2025 - November 2025",
-    description: `Facilitating the provision of crucial networking resources in the form of regular Speaker Nights and Workshops.`
-  },
-  {
-    title: "Logistics Organizer",
-    meta: "Revolution UC • Sep 2025 - March 2026",
-    description: `Organizing the largest in-person hackathon at UC that embodies principles of innovation and collaboration.`
-  },
-  {
-    title: "Organizer & Web Developer",
-    meta: "Revolution UC • Sep 2023 - March 2025",
-    description: `Collaborated to update the hackathon website to Astro framework for better performance. Organizing the largest hackathon at UC for 270+ participants.`
-  },
-  {
-    title: "Dean's List",
-    meta: "University of Cincinnati • Aug 2023 - Present",
-    description: `Recognized for academic excellence.`
-  }
-];
-
-export const projectsData = {
-  featured: [
-    {
-      title: "Gravitas | The Ultimate Research Assistant",
-      description: `Gravitas reimagines how scientists explore knowledge. 
-      \nBuilt as a Retrieval-Augmented Generation (RAG)–based search engine, Gravitas transforms dense NASA scientific literature into a dynamic, interactive knowledge graph - turning research from data retrieval into true knowledge discovery.
-      \nDeveloped as a part of NASA Space Apps Challenge 2025 (Won Most Inspirational Project award at the Local Level).`,
-      tech: ["RAG", "Mass Data Analysis", "Knowledge Graphs", "LLMs"],
-      github: "https://github.com/kee5625/gravitas.", 
-      external: "https://gravitas-4hgt.vercel.app",
-      image: "assets/gravitas.jpg"
-    },
-    {
-      title: "Quartz",
-      description: `The all-in-one extension that sanitizes your data and enhances your prompts for safer and more effective AI conversations. 
-      \nQuartz has two powerful features: Security & Efficiency. Get better AI results instantly.
-      \nDeveloped as a part of MakeUC 2025 (Won Best Security Hack)`,
-      tech: ["Groq-API", "Cloudflare Workers","Web Extension"], 
-      github: "https://github.com/kee5625/Quartz", 
-      external: "https://devpost.com/software/quartz-64fbd3",
-      image: "assets/quartz.png"
-    }
-  ],
-  other: [
-    {
-      title: "Eureka!",
-      description: `Eureka is the AI pre-flight check that kills scope creep and turns raw ideas into a validated engineering blueprint so you can actually ship.`,
-      tech: ["Tailwind", "ArizeAI","Lllama AI Personas"],
-      github: "https://github.com/SamarthEdlabadkar/Eureka",
-      external: "https://devpost.com/software/eureka-8x4vq2"
-    }
-
-  ]
-};
+]

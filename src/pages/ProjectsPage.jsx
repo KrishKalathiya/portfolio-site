@@ -1,18 +1,17 @@
-import Projects from '../components/Projects';
+import { EngineeringProjects, SoftwareProjects } from '../components/Projects'
 
-function ProjectsPage() {
+export default function ProjectsPage() {
   return (
     <>
-      <section className="page-header-section">
-        <h1 className="big-heading">Technical Projects</h1>
-        <p className="page-subtitle">A collection of my development work and side projects</p>
+      <h1 className="page-title">Projects</h1>
+      <section className="section">
+        <h2>Vehicle systems</h2>
+        <EngineeringProjects detailed />
       </section>
-
-      <section className="projects-section">
-        <Projects showOthers={true} />
+      <section className="section">
+        <h2>Software projects</h2>
+        <SoftwareProjects />
       </section>
     </>
-  );
+  )
 }
-
-export default ProjectsPage;

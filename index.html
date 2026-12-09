@@ -2,9 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/K_letter_logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Krish Kalathiya Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Krish Kalathiya’s engineering portfolio. Electric powertrain controls at Bearcats Electric Racing, automotive validation at Bendix, and software projects at the University of Cincinnati." />
+    <link rel="icon" href="data:," />
+    <title>Krish Kalathiya | Automotive Software Engineer</title>
+    <script>
+      try {
+        const saved = localStorage.getItem('theme')
+        document.documentElement.dataset.theme = saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

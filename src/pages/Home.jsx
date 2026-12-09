@@ -1,51 +1,42 @@
-import { Link } from 'react-router-dom';
-import Hero from '../components/Hero';
-import About from '../components/About';
-import Experience from '../components/Experience';
-import Projects from '../components/Projects';
-import Development from '../components/Development';
+import { Link } from 'react-router-dom'
+import portrait from '../assets/cropped.jpg'
+import { EngineeringProjects } from '../components/Projects'
+import { contact } from '../data/content'
 
-function Home() {
+export default function Home() {
   return (
     <>
-      <Hero />
-      
-      <About />
-
-      {/* Projects Preview - Top 2 */}
-      <section id="projects" className="projects-section">
-        <h2 className="numbered-heading">Some Things I've Built</h2>
-        <Projects limit={2} showOthers={false} />
-        <Link to="/projects" className="view-all-link">View All Projects</Link>
+      <section className="hero" id="hero" aria-labelledby="name">
+        <div className="identity">
+          <h1 id="name">Krish Kalathiya</h1>
+          <p>Automotive software engineer</p>
+        </div>
+        <div className="hero-copy">
+          <p className="intro">I write powertrain software for the University of Cincinnati’s electric Formula SAE car. Across three co-ops at Bendix, I built simulations and test tools for commercial vehicle braking systems.</p>
+          <div className="hero-links">
+            <Link id="work" to="/work">View experience <span aria-hidden="true">→</span></Link>
+            <a href={`mailto:${contact.email}`}>Email me <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <img className="portrait" src={portrait} alt="Krish Kalathiya" width="1689" height="1689" fetchPriority="high" />
       </section>
 
-      {/* Work Preview - Top 2 */}
-      <section id="work" className="experience-section">
-        <h2 className="numbered-heading">Where I've Worked</h2>
-        <Experience limit={5} />
-        <Link to="/work" className="view-all-link">View Full Work History</Link>
+      <section className="section" id="projects">
+        <div className="section-heading">
+          <h2>Selected work</h2>
+          <Link className="text-link" to="/projects">All projects <span aria-hidden="true">→</span></Link>
+        </div>
+        <EngineeringProjects />
       </section>
 
-      {/* Professional Development Preview */}
-      <section className="development-preview-section">
-        <h2 className="numbered-heading">Professional Development</h2>
-        <Development limit={2} />
-        <Link to="/professional-development" className="view-all-link">View All Activities</Link>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="contact-section">
-        <h2 className="numbered-heading overline">What's Next?</h2>
-        <h2 className="title">Get In Touch</h2>
-        <p>
-          I'm currently looking for new opportunities and my inbox is always
-          open. Whether you have a question or just want to say hi, I'll try
-          my best to get back to you!
-        </p>
-        <a href="mailto:your.email@example.com" className="email-link">Say Hello</a>
+      <section className="about record" id="about">
+        <div><h2>Education</h2></div>
+        <div><h3>B.S. in Computer Science</h3>
+          <p className="meta">University of Cincinnati · Expected May 2027</p>
+          <p>My coursework includes computer vision, distributed systems, and engineering data visualization. Outside the classroom, I lead UC’s ACM chapter and direct RevolutionUC.</p>
+          <Link className="text-link" to="/professional-development">Leadership and awards <span aria-hidden="true">→</span></Link>
+        </div>
       </section>
     </>
-  );
+  )
 }
-
-export default Home;
